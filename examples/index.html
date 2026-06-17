@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Design 3 — Galeria de Componentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
+<link href="m3-tokens.css" rel="stylesheet">
+<link href="m3-components.css" rel="stylesheet">
+<style>
+  body.md-app { background: var(--md-sys-color-surface); }
+  .page { max-width: 1100px; margin: 0 auto; padding: 0 24px 96px; }
+  header.bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 24px;
+    background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface);
+    box-shadow: var(--md-sys-elevation-level2);
+  }
+  header.bar .title { flex: 1; }
+  section { margin-top: 40px; }
+  .sec-title { color: var(--md-sys-color-primary); margin: 0 0 4px; }
+  .sec-sub { color: var(--md-sys-color-on-surface-variant); margin: 0 0 20px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .swatch { height: 72px; border-radius: var(--md-sys-shape-corner-medium); display: flex; align-items: flex-end; padding: 8px 12px; }
+  .swatch span { font: var(--md-sys-typescale-label-small-weight) var(--md-sys-typescale-label-small-size)/1.3 var(--md-sys-typescale-label-small-font); }
+  .palette { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(170px,1fr)); }
+  .type-row { display: flex; align-items: baseline; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--md-sys-color-outline-variant); }
+  .type-row .meta { color: var(--md-sys-color-on-surface-variant); margin-left: auto; white-space: nowrap; }
+</style>
+</head>
+<body class="md-app">
+  <header class="bar">
+    <span class="material-symbols-outlined">palette</span>
+    <span class="title md-title-large">Material Design 3 · Galeria</span>
+    <button class="md-icon-button md-state" id="themeToggle" aria-label="Alternar tema">
+      <span class="material-symbols-outlined">dark_mode</span>
+    </button>
+  </header>
+
+  <div class="page">
+
+    <!-- COLOR ROLES -->
+    <section>
+      <h2 class="sec-title md-headline-small">Sistema de Cores (roles)</h2>
+      <p class="sec-sub md-body-medium">Cada superfície usa um role + seu par <code>on-</code>. Esquema baseline (seed #6750A4).</p>
+      <div class="palette">
+        <div class="swatch" style="background:var(--md-sys-color-primary);color:var(--md-sys-color-on-primary)"><span>Primary</span></div>
+        <div class="swatch" style="background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)"><span>Primary Container</span></div>
+        <div class="swatch" style="background:var(--md-sys-color-secondary);color:var(--md-sys-color-on-secondary)"><span>Secondary</span></div>
+        <div class="swatch" style="background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)"><span>Secondary Container</span></div>
+        <div class="swatch" style="background:var(--md-sys-color-tertiary);color:var(--md-sys-color-on-tertiary)"><span>Tertiary</span></div>
+        <div class="swatch" style="background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)"><span>Tertiary Container</span></div>
+        <div class="swatch" style="background:var(--md-sys-color-error);color:var(--md-sys-color-on-error)"><span>Error</span></div>
+        <div class="swatch" style="background:var(--md-sys-color-error-container);color:var(--md-sys-color-on-error-container)"><span>Error Container</span></div>
+        <div class="swatch" style="background:var(--md-sys-color-surface-container-highest);color:var(--md-sys-color-on-surface)"><span>Surface Container Highest</span></div>
+        <div class="swatch" style="background:var(--md-sys-color-surface-variant);color:var(--md-sys-color-on-surface-variant)"><span>Surface Variant</span></div>
+        <div class="swatch" style="background:var(--md-sys-color-inverse-surface);color:var(--md-sys-color-inverse-on-surface)"><span>Inverse Surface</span></div>
+        <div class="swatch" style="background:var(--md-sys-color-outline);color:var(--md-sys-color-surface)"><span>Outline</span></div>
+      </div>
+    </section>
+
+    <!-- TYPOGRAPHY -->
+    <section>
+      <h2 class="sec-title md-headline-small">Escala Tipográfica</h2>
+      <p class="sec-sub md-body-medium">15 roles · Roboto · valores exatos do M3.</p>
+      <div class="type-row"><span class="md-display-small">Display Small</span><span class="meta md-label-small">400 · 36/44</span></div>
+      <div class="type-row"><span class="md-headline-medium">Headline Medium</span><span class="meta md-label-small">400 · 28/36</span></div>
+      <div class="type-row"><span class="md-title-large">Title Large</span><span class="meta md-label-small">400 · 22/28</span></div>
+      <div class="type-row"><span class="md-body-large">Body Large — o texto de leitura padrão.</span><span class="meta md-label-small">400 · 16/24 · +0.5</span></div>
+      <div class="type-row"><span class="md-label-large">Label Large (botões)</span><span class="meta md-label-small">500 · 14/20 · +0.1</span></div>
+    </section>
+
+    <!-- BUTTONS -->
+    <section>
+      <h2 class="sec-title md-headline-small">Botões</h2>
+      <p class="sec-sub md-body-medium">Hierarquia de ênfase: Filled → Tonal → Elevated → Outlined → Text. Altura 40, forma pill, com state layer.</p>
+      <div class="row">
+        <button class="md-button md-button--filled md-state">Filled</button>
+        <button class="md-button md-button--tonal md-state">Tonal</button>
+        <button class="md-button md-button--elevated md-state">Elevated</button>
+        <button class="md-button md-button--outlined md-state">Outlined</button>
+        <button class="md-button md-button--text md-state">Text</button>
+        <button class="md-button md-button--filled md-state" disabled>Disabled</button>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="md-button md-button--filled md-state"><span class="material-symbols-outlined">add</span>Com ícone</button>
+        <button class="md-button md-button--tonal md-state"><span class="material-symbols-outlined">download</span>Baixar</button>
+        <div class="md-segmented" role="group" aria-label="Visualização">
+          <button class="md-state" aria-pressed="true"><span class="material-symbols-outlined">view_list</span>Lista</button>
+          <button class="md-state" aria-pressed="false"><span class="material-symbols-outlined">grid_view</span>Grade</button>
+        </div>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <button class="md-icon-button md-icon-button--filled md-state"><span class="material-symbols-outlined">favorite</span></button>
+        <button class="md-icon-button md-icon-button--tonal md-state"><span class="material-symbols-outlined">bookmark</span></button>
+        <button class="md-icon-button md-icon-button--outlined md-state"><span class="material-symbols-outlined">share</span></button>
+        <button class="md-icon-button md-state"><span class="material-symbols-outlined">more_vert</span></button>
+        <span style="width:24px"></span>
+        <button class="md-fab md-state" aria-label="Adicionar"><span class="material-symbols-outlined">add</span></button>
+        <button class="md-fab md-fab--small md-state" aria-label="Editar"><span class="material-symbols-outlined">edit</span></button>
+        <button class="md-fab md-fab--extended md-state"><span class="material-symbols-outlined">edit</span>Escrever</button>
+      </div>
+    </section>
+
+    <!-- CHIPS -->
+    <section>
+      <h2 class="sec-title md-headline-small">Chips</h2>
+      <p class="sec-sub md-body-medium">Assist · Filter (selecionável) · Input · Suggestion. Altura 32, corner small.</p>
+      <div class="row">
+        <button class="md-chip md-chip--assist md-state"><span class="material-symbols-outlined">event</span>Adicionar evento</button>
+        <button class="md-chip md-state" aria-selected="true"><span class="material-symbols-outlined">check</span>Disponível</button>
+        <button class="md-chip md-state" aria-selected="false">Em alta</button>
+        <button class="md-chip md-state" aria-selected="false">Novidades</button>
+        <button class="md-chip md-state">Daniel <span class="material-symbols-outlined">close</span></button>
+      </div>
+    </section>
+
+    <!-- SELECTION CONTROLS -->
+    <section>
+      <h2 class="sec-title md-headline-small">Controles de Seleção</h2>
+      <div class="row" style="gap:32px">
+        <label class="md-switch"><input type="checkbox" checked><span class="md-switch__track"></span><span class="md-switch__thumb"></span></label>
+        <label class="md-switch"><input type="checkbox"><span class="md-switch__track"></span><span class="md-switch__thumb"></span></label>
+        <label class="md-checkbox md-state"><input type="checkbox" checked><span class="md-checkbox__box"><span class="material-symbols-outlined">check</span></span></label>
+        <label class="md-checkbox md-state"><input type="checkbox"><span class="md-checkbox__box"><span class="material-symbols-outlined">check</span></span></label>
+        <label class="md-radio md-state"><input type="radio" name="r" checked><span class="md-radio__circle"></span></label>
+        <label class="md-radio md-state"><input type="radio" name="r"><span class="md-radio__circle"></span></label>
+        <input class="md-slider" type="range" min="0" max="100" value="60" style="max-width:200px">
+      </div>
+    </section>
+
+    <!-- CARDS -->
+    <section>
+      <h2 class="sec-title md-headline-small">Cards</h2>
+      <p class="sec-sub md-body-medium">Elevated · Filled · Outlined. Corner medium (12).</p>
+      <div class="grid">
+        <article class="md-card md-card--elevated md-state">
+          <div style="height:120px;background:linear-gradient(135deg,var(--md-sys-color-primary),var(--md-sys-color-tertiary))"></div>
+          <div class="md-card__body">
+            <h3 class="md-title-medium" style="margin:0 0 4px">Card Elevated</h3>
+            <p class="md-body-medium" style="margin:0;color:var(--md-sys-color-on-surface-variant)">Superfície surface-container-low com sombra nível 1.</p>
+            <div class="row" style="margin-top:12px"><button class="md-button md-button--text md-state">Ação</button></div>
+          </div>
+        </article>
+        <article class="md-card md-card--filled md-state">
+          <div class="md-card__body">
+            <h3 class="md-title-medium" style="margin:0 0 4px">Card Filled</h3>
+            <p class="md-body-medium" style="margin:0;color:var(--md-sys-color-on-surface-variant)">surface-container-highest, sem sombra. Para ênfase média.</p>
+            <div class="row" style="margin-top:12px"><button class="md-button md-button--tonal md-state">Abrir</button></div>
+          </div>
+        </article>
+        <article class="md-card md-card--outlined md-state">
+          <div class="md-card__body">
+            <h3 class="md-title-medium" style="margin:0 0 4px">Card Outlined</h3>
+            <p class="md-body-medium" style="margin:0;color:var(--md-sys-color-on-surface-variant)">Borda outline-variant. Menor ênfase, ótimo em listas.</p>
+            <div class="row" style="margin-top:12px"><button class="md-button md-button--outlined md-state">Detalhes</button></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TEXT FIELDS -->
+    <section>
+      <h2 class="sec-title md-headline-small">Campos de Texto</h2>
+      <div class="row" style="gap:24px; align-items:flex-start">
+        <div class="md-field md-field--filled">
+          <div class="md-field__box"><div style="display:flex;flex-direction:column;width:100%"><span class="md-field__label">E-mail</span><input type="email" value="daniel@exemplo.com"></div></div>
+          <span class="md-field__supporting">Filled · indicador inferior</span>
+        </div>
+        <div class="md-field md-field--outlined">
+          <div class="md-field__box"><span class="md-field__label">Nome</span><input type="text" placeholder="Digite seu nome"></div>
+          <span class="md-field__supporting">Outlined · label entalhada</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABS + LIST -->
+    <section>
+      <h2 class="sec-title md-headline-small">Tabs & Lista</h2>
+      <div class="md-card md-card--outlined" style="overflow:hidden">
+        <div class="md-tabs">
+          <button class="md-tab md-state" aria-selected="true">Recentes</button>
+          <button class="md-tab md-state" aria-selected="false">Favoritos</button>
+          <button class="md-tab md-state" aria-selected="false">Arquivados</button>
+        </div>
+        <div class="md-list">
+          <div class="md-list-item md-list-item--two-line md-state">
+            <span class="md-list-item__leading material-symbols-outlined">folder</span>
+            <div class="md-list-item__text"><span class="md-list-item__headline">Documentos</span><span class="md-list-item__supporting">24 itens · modificado hoje</span></div>
+            <span class="material-symbols-outlined" style="color:var(--md-sys-color-on-surface-variant)">chevron_right</span>
+          </div>
+          <hr class="md-divider" style="margin-left:56px">
+          <div class="md-list-item md-list-item--two-line md-state">
+            <span class="md-list-item__leading material-symbols-outlined">image</span>
+            <div class="md-list-item__text"><span class="md-list-item__headline">Fotos</span><span class="md-list-item__supporting">1.204 itens · ontem</span></div>
+            <span class="material-symbols-outlined" style="color:var(--md-sys-color-on-surface-variant)">chevron_right</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEEDBACK -->
+    <section>
+      <h2 class="sec-title md-headline-small">Feedback</h2>
+      <div class="row" style="gap:24px;align-items:flex-start;flex-direction:column">
+        <div class="md-snackbar">Mensagem arquivada <button>Desfazer</button></div>
+        <div style="width:280px"><div class="md-progress-linear"><div class="md-progress-linear__bar" style="width:62%"></div></div></div>
+        <button class="md-button md-button--tonal md-state" id="openDialog">Abrir diálogo</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- DIALOG -->
+  <div class="md-scrim" id="dialog" style="display:none">
+    <div class="md-dialog" role="dialog" aria-modal="true">
+      <span class="material-symbols-outlined" style="color:var(--md-sys-color-secondary);font-size:24px">delete</span>
+      <h2 class="md-dialog__headline">Excluir esta conversa?</h2>
+      <p class="md-dialog__body">Esta ação não pode ser desfeita. A conversa será removida de todos os seus dispositivos.</p>
+      <div class="md-dialog__actions">
+        <button class="md-button md-button--text md-state" id="cancelDialog">Cancelar</button>
+        <button class="md-button md-button--filled md-state" id="confirmDialog">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  toggle.addEventListener('click', () => {
+    const dark = root.getAttribute('data-theme') === 'dark';
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+    toggle.querySelector('span').textContent = dark ? 'dark_mode' : 'light_mode';
+  });
+  const dialog = document.getElementById('dialog');
+  document.getElementById('openDialog').onclick = () => dialog.style.display = 'grid';
+  document.getElementById('cancelDialog').onclick = () => dialog.style.display = 'none';
+  document.getElementById('confirmDialog').onclick = () => dialog.style.display = 'none';
+  dialog.onclick = (e) => { if (e.target === dialog) dialog.style.display = 'none'; };
+
+  // Motion: hover-lift on cards, spring press on buttons, reveal-on-scroll
+  document.querySelectorAll('.md-card').forEach(c => c.classList.add('md-lift'));
+  document.querySelectorAll('.md-button, .md-fab, .md-chip').forEach(b => b.classList.add('md-press'));
+  document.querySelectorAll('section').forEach(s => s.style.opacity = '0');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = ''; e.target.classList.add('md-enter'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('section').forEach(s => io.observe(s));
+</script>
+</body>
+</html>

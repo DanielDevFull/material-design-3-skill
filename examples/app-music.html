@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M3 · App de Música (@material/web)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0..1" rel="stylesheet">
+<!-- Skill tokens (theme) + CSS for the shell components @material/web lacks -->
+<link href="m3-tokens.css" rel="stylesheet">
+<link href="m3-components.css" rel="stylesheet">
+<script type="importmap">
+  { "imports": { "@material/web/": "https://esm.run/@material/web/" } }
+</script>
+<script type="module">
+  import '@material/web/all.js';
+  import { styles as typescaleStyles } from '@material/web/typography/md-typescale-styles.js';
+  document.adoptedStyleSheets.push(typescaleStyles.styleSheet);
+</script>
+<style>
+  body { margin:0; background:#cfcad6; display:grid; place-items:center; min-height:100vh; font-family:'Roboto',sans-serif; }
+  .phone { width:390px; height:800px; overflow:hidden; position:relative; border-radius:44px;
+    background:var(--md-sys-color-surface); box-shadow:0 30px 80px rgba(0,0,0,.45); display:flex; flex-direction:column; }
+  .statusbar { height:28px; display:flex; align-items:center; justify-content:space-between; padding:0 24px;
+    color:var(--md-sys-color-on-surface); font-size:13px; font-weight:500; }
+  .statusbar .icons{display:flex;gap:6px} .statusbar .material-symbols-outlined{font-size:16px}
+  .scroll { flex:1; overflow-y:auto; padding-bottom:8px; } .scroll::-webkit-scrollbar{display:none}
+  .greeting { padding:8px 16px 4px; }
+  .chips-row { padding:8px 16px 4px; } .chips-row md-chip-set{flex-wrap:nowrap;overflow-x:auto}
+  .hero { margin:12px 16px; border-radius:var(--md-sys-shape-corner-extra-large); overflow:hidden; position:relative;
+    background:linear-gradient(135deg,var(--md-sys-color-primary),var(--md-sys-color-tertiary)); color:#fff; padding:20px; box-shadow:var(--md-sys-elevation-level1); }
+  .hero .pill{display:inline-block;padding:4px 12px;border-radius:var(--md-sys-shape-corner-full);background:rgba(255,255,255,.22)}
+  .section-head{display:flex;align-items:center;padding:16px 16px 8px} .section-head h2{flex:1;margin:0}
+  .h-scroll{display:flex;gap:12px;padding:4px 16px;overflow-x:auto} .h-scroll::-webkit-scrollbar{display:none}
+  .album{flex:0 0 140px} .album .art{width:140px;height:140px;border-radius:var(--md-sys-shape-corner-medium);box-shadow:var(--md-sys-elevation-level1)}
+  .a1{background:linear-gradient(135deg,#7D5260,#FFD8E4)} .a2{background:linear-gradient(135deg,#625B71,#E8DEF8)}
+  .a3{background:linear-gradient(135deg,#6750A4,#D0BCFF)} .a4{background:linear-gradient(135deg,#386A20,#B6F397)}
+  .album h3{margin:8px 0 0} .album p{margin:0;color:var(--md-sys-color-on-surface-variant)}
+  .mini-art{width:48px;height:48px;border-radius:var(--md-sys-shape-corner-small);flex:0 0 auto}
+  .now-playing{margin:0 12px 4px;height:64px;display:flex;align-items:center;gap:12px;padding:8px 12px;
+    border-radius:var(--md-sys-shape-corner-large);background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)}
+  .md-nav-bar{box-shadow:var(--md-sys-elevation-level2)}
+  .toggle{position:fixed;top:16px;right:16px;z-index:50}
+  .hero-controls{display:flex;gap:8px;margin-top:16px;align-items:center}
+</style>
+</head>
+<body>
+  <md-filled-tonal-icon-button class="toggle" id="themeToggle" aria-label="tema"><md-icon>dark_mode</md-icon></md-filled-tonal-icon-button>
+
+  <div class="phone" id="phone">
+    <div class="statusbar"><span>9:41</span>
+      <span class="icons"><span class="material-symbols-outlined">signal_cellular_alt</span><span class="material-symbols-outlined">wifi</span><span class="material-symbols-outlined">battery_full</span></span>
+    </div>
+
+    <!-- top app bar (skill CSS — @material/web has none) -->
+    <div class="md-top-app-bar">
+      <md-icon-button aria-label="menu"><md-icon>menu</md-icon></md-icon-button>
+      <span class="md-top-app-bar__title">Aurora</span>
+      <md-icon-button aria-label="buscar"><md-icon>search</md-icon></md-icon-button>
+      <md-icon-button aria-label="perfil"><md-icon>account_circle</md-icon></md-icon-button>
+    </div>
+
+    <div class="scroll">
+      <div class="greeting">
+        <p class="md-typescale-headline-small" style="margin:0">Boa noite, Daniel</p>
+        <p class="md-typescale-body-medium" style="margin:2px 0 0;color:var(--md-sys-color-on-surface-variant)">Vamos continuar de onde parou</p>
+      </div>
+
+      <!-- chips: official @material/web -->
+      <div class="chips-row">
+        <md-chip-set>
+          <md-filter-chip label="Tudo" selected></md-filter-chip>
+          <md-filter-chip label="Músicas"></md-filter-chip>
+          <md-filter-chip label="Podcasts"></md-filter-chip>
+          <md-filter-chip label="Rádios"></md-filter-chip>
+        </md-chip-set>
+      </div>
+
+      <div class="hero">
+        <span class="pill md-typescale-label-large">Mix do dia</span>
+        <h2 class="md-typescale-headline-medium" style="margin:12px 0 4px">Foco Profundo</h2>
+        <p class="md-typescale-body-medium" style="margin:0;opacity:.9">Instrumentais para concentração · 48 faixas</p>
+        <div class="hero-controls">
+          <!-- official button, themed white via component custom props -->
+          <md-filled-button style="--md-filled-button-container-color:#fff;--md-filled-button-label-text-color:var(--md-sys-color-primary);--md-filled-button-with-leading-icon-leading-space:16px">
+            <md-icon slot="icon">play_arrow</md-icon>Tocar
+          </md-filled-button>
+          <md-icon-button aria-label="favorito" style="--md-icon-button-icon-color:#fff"><md-icon>favorite</md-icon></md-icon-button>
+        </div>
+      </div>
+
+      <div class="section-head"><h2 class="md-typescale-title-large">Tocados recentemente</h2>
+        <md-text-button>Ver tudo</md-text-button></div>
+      <div class="h-scroll">
+        <div class="album"><div class="art a1"></div><h3 class="md-typescale-title-medium">Tons Pastéis</h3><p class="md-typescale-body-small">Marina Sol</p></div>
+        <div class="album"><div class="art a2"></div><h3 class="md-typescale-title-medium">Noite Violeta</h3><p class="md-typescale-body-small">Os Lunares</p></div>
+        <div class="album"><div class="art a3"></div><h3 class="md-typescale-title-medium">Roxo Elétrico</h3><p class="md-typescale-body-small">Synthwave Co.</p></div>
+        <div class="album"><div class="art a4"></div><h3 class="md-typescale-title-medium">Verde Manhã</h3><p class="md-typescale-body-small">Café & Folk</p></div>
+      </div>
+
+      <div class="section-head"><h2 class="md-typescale-title-large">Sua fila</h2></div>
+      <!-- official list -->
+      <md-list>
+        <md-list-item type="button"><div class="mini-art a3" slot="start"></div>
+          <div slot="headline">Chuva de Verão</div><div slot="supporting-text">Synthwave Co.</div>
+          <md-icon-button slot="end" aria-label="mais"><md-icon>more_vert</md-icon></md-icon-button>
+        </md-list-item>
+        <md-list-item type="button"><div class="mini-art a1" slot="start"></div>
+          <div slot="headline">Amanhecer</div><div slot="supporting-text">Marina Sol</div>
+          <md-icon-button slot="end" aria-label="mais"><md-icon>more_vert</md-icon></md-icon-button>
+        </md-list-item>
+        <md-list-item type="button"><div class="mini-art a2" slot="start"></div>
+          <div slot="headline">Constelação</div><div slot="supporting-text">Os Lunares</div>
+          <md-icon-button slot="end" aria-label="mais"><md-icon>more_vert</md-icon></md-icon-button>
+        </md-list-item>
+      </md-list>
+    </div>
+
+    <!-- now playing (skill CSS) -->
+    <div class="now-playing">
+      <div class="mini-art a3"></div>
+      <div style="flex:1;min-width:0">
+        <p class="md-typescale-title-small" style="margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Roxo Elétrico</p>
+        <p class="md-typescale-body-small" style="margin:0;opacity:.8">Synthwave Co.</p>
+      </div>
+      <md-icon-button aria-label="pausar" style="--md-icon-button-icon-color:var(--md-sys-color-on-primary-container)"><md-icon style="font-variation-settings:'FILL' 1">pause</md-icon></md-icon-button>
+      <md-icon-button aria-label="próxima" style="--md-icon-button-icon-color:var(--md-sys-color-on-primary-container)"><md-icon>skip_next</md-icon></md-icon-button>
+    </div>
+
+    <!-- navigation bar (skill CSS) -->
+    <nav class="md-nav-bar">
+      <button class="md-nav-item" aria-selected="true"><span class="md-nav-item__icon material-symbols-outlined" style="font-variation-settings:'FILL' 1">home</span><span class="md-nav-item__label">Início</span></button>
+      <button class="md-nav-item" aria-selected="false"><span class="md-nav-item__icon material-symbols-outlined">explore</span><span class="md-nav-item__label">Explorar</span></button>
+      <button class="md-nav-item" aria-selected="false"><span class="md-nav-item__icon material-symbols-outlined">library_music</span><span class="md-nav-item__label">Biblioteca</span></button>
+      <button class="md-nav-item" aria-selected="false"><span class="md-nav-item__icon material-symbols-outlined">person</span><span class="md-nav-item__label">Perfil</span></button>
+    </nav>
+  </div>
+
+<script>
+  const phone = document.getElementById('phone');
+  const t = document.getElementById('themeToggle');
+  t.addEventListener('click', () => {
+    const dark = phone.getAttribute('data-theme') === 'dark';
+    phone.setAttribute('data-theme', dark ? 'light' : 'dark');
+    t.querySelector('md-icon').textContent = dark ? 'dark_mode' : 'light_mode';
+  });
+</script>
+</body>
+</html>

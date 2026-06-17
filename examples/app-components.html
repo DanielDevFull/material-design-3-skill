@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M3 · Cobertura de Componentes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0..1" rel="stylesheet">
+<link href="m3-tokens.css" rel="stylesheet">
+<link href="m3-components.css" rel="stylesheet">
+<style>
+  .page { max-width: 1100px; margin: 0 auto; padding: 0 24px 96px; }
+  header.bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 24px;
+    background: var(--md-sys-color-surface-container); color: var(--md-sys-color-on-surface); box-shadow: var(--md-sys-elevation-level2); }
+  header.bar .title { flex: 1; }
+  .cat { color: var(--md-sys-color-primary); margin: 36px 0 4px; border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 24px; }
+  .cat:first-of-type { border: none; }
+  .comp { margin: 20px 0; }
+  .comp h3 { margin: 0 0 10px; color: var(--md-sys-color-on-surface); }
+  .comp .tag { color: var(--md-sys-color-on-surface-variant); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .box { padding: 16px; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-surface-container); }
+  .panel { display:flex; gap:16px; flex-wrap:wrap; }
+</style>
+</head>
+<body class="md-app">
+  <header class="bar">
+    <span class="material-symbols-outlined">widgets</span>
+    <span class="title md-title-large">M3 · Cobertura completa de componentes</span>
+    <button class="md-icon-button md-state" id="themeToggle" aria-label="tema"><span class="material-symbols-outlined">dark_mode</span></button>
+  </header>
+  <div class="page">
+
+    <!-- ================= ACTIONS ================= -->
+    <h2 class="cat md-headline-small">Ações</h2>
+
+    <div class="comp"><h3 class="md-title-medium">Common buttons <span class="tag md-body-small">5 tipos</span></h3>
+      <div class="row">
+        <button class="md-button md-button--filled md-state md-press">Filled</button>
+        <button class="md-button md-button--tonal md-state md-press">Tonal</button>
+        <button class="md-button md-button--elevated md-state md-press">Elevated</button>
+        <button class="md-button md-button--outlined md-state md-press">Outlined</button>
+        <button class="md-button md-button--text md-state md-press">Text</button>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Icon buttons</h3>
+      <div class="row">
+        <button class="md-icon-button md-icon-button--filled md-state"><span class="material-symbols-outlined">favorite</span></button>
+        <button class="md-icon-button md-icon-button--tonal md-state"><span class="material-symbols-outlined">bookmark</span></button>
+        <button class="md-icon-button md-icon-button--outlined md-state"><span class="material-symbols-outlined">share</span></button>
+        <button class="md-icon-button md-state"><span class="material-symbols-outlined">settings</span></button>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">FAB · Small / Standard / Large · Extended · FAB menu</h3>
+      <div class="row" style="align-items:flex-end">
+        <button class="md-fab md-fab--small md-state" aria-label="s"><span class="material-symbols-outlined">edit</span></button>
+        <button class="md-fab md-state" aria-label="m"><span class="material-symbols-outlined">add</span></button>
+        <button class="md-fab md-fab--large md-state" aria-label="l"><span class="material-symbols-outlined">add</span></button>
+        <button class="md-fab md-fab--extended md-state"><span class="material-symbols-outlined">edit</span>Escrever</button>
+        <div class="md-fab-menu">
+          <button class="md-fab-menu__item md-state md-press"><span class="material-symbols-outlined">image</span>Foto</button>
+          <button class="md-fab-menu__item md-state md-press"><span class="material-symbols-outlined">mic</span>Áudio</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Segmented buttons</h3>
+      <div class="md-segmented" role="group">
+        <button class="md-state" aria-pressed="true"><span class="material-symbols-outlined">view_day</span>Dia</button>
+        <button class="md-state" aria-pressed="false">Semana</button>
+        <button class="md-state" aria-pressed="false">Mês</button>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Button group <span class="tag md-body-small">Expressive</span></h3>
+      <div class="md-button-group" role="group">
+        <button aria-pressed="true" class="md-state">Sol</button>
+        <button aria-pressed="false" class="md-state">Nublado</button>
+        <button aria-pressed="false" class="md-state">Chuva</button>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Split button <span class="tag md-body-small">Expressive</span></h3>
+      <div class="md-split-button" id="splitBtn" aria-expanded="false">
+        <button class="md-split-lead md-state"><span class="material-symbols-outlined">add</span>Criar</button>
+        <button class="md-split-trail md-state" id="splitTrail"><span class="material-symbols-outlined">expand_more</span></button>
+      </div>
+    </div>
+
+    <!-- ================= COMMUNICATION ================= -->
+    <h2 class="cat md-headline-small">Comunicação</h2>
+
+    <div class="comp"><h3 class="md-title-medium">Badges</h3>
+      <div class="row">
+        <button class="md-icon-button md-state" style="position:relative"><span class="material-symbols-outlined">mail</span><span class="md-badge" style="position:absolute;top:6px;right:6px">8</span></button>
+        <button class="md-icon-button md-state" style="position:relative"><span class="material-symbols-outlined">notifications</span><span class="md-badge md-badge--dot" style="position:absolute;top:10px;right:10px"></span></button>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Progress indicators · Loading indicator</h3>
+      <div class="row" style="gap:24px">
+        <div style="width:240px"><div class="md-progress-linear"><div class="md-progress-linear__bar" style="width:62%"></div></div></div>
+        <svg class="md-progress-circular" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"></circle></svg>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Snackbar</h3>
+      <div class="md-snackbar">Item movido para a lixeira <button>Desfazer</button></div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Tooltips · plain & rich</h3>
+      <div class="row" style="gap:24px;align-items:flex-start">
+        <span class="md-tooltip">Salvar alterações</span>
+        <div class="md-tooltip--rich"><strong style="color:var(--md-sys-color-on-surface)">Atalho do teclado</strong><br>Use ⌘S para salvar a qualquer momento.</div>
+      </div>
+    </div>
+
+    <!-- ================= CONTAINMENT ================= -->
+    <h2 class="cat md-headline-small">Contenção</h2>
+
+    <div class="comp"><h3 class="md-title-medium">Cards · Elevated / Filled / Outlined</h3>
+      <div class="panel">
+        <article class="md-card md-card--elevated md-lift" style="width:240px"><div class="md-card__body"><h4 class="md-title-medium" style="margin:0 0 4px">Elevated</h4><p class="md-body-medium" style="margin:0;color:var(--md-sys-color-on-surface-variant)">surface-container-low + nível 1</p></div></article>
+        <article class="md-card md-card--filled md-lift" style="width:240px"><div class="md-card__body"><h4 class="md-title-medium" style="margin:0 0 4px">Filled</h4><p class="md-body-medium" style="margin:0;color:var(--md-sys-color-on-surface-variant)">surface-container-highest</p></div></article>
+        <article class="md-card md-card--outlined md-lift" style="width:240px"><div class="md-card__body"><h4 class="md-title-medium" style="margin:0 0 4px">Outlined</h4><p class="md-body-medium" style="margin:0;color:var(--md-sys-color-on-surface-variant)">borda outline-variant</p></div></article>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Carousel <span class="tag md-body-small">Expressive</span></h3>
+      <div class="md-carousel" style="max-width:520px">
+        <div style="width:200px;height:120px;background:linear-gradient(135deg,#6750A4,#D0BCFF)"></div>
+        <div style="width:200px;height:120px;background:linear-gradient(135deg,#7D5260,#FFD8E4)"></div>
+        <div style="width:200px;height:120px;background:linear-gradient(135deg,#625B71,#E8DEF8)"></div>
+        <div style="width:200px;height:120px;background:linear-gradient(135deg,#386A20,#B6F397)"></div>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Lists · Divider</h3>
+      <div class="md-card md-card--outlined" style="max-width:520px;overflow:hidden">
+        <div class="md-list" style="padding:0">
+          <div class="md-list-item md-list-item--two-line md-state"><span class="md-list-item__leading material-symbols-outlined">person</span><div class="md-list-item__text"><span class="md-list-item__headline">Ana Lima</span><span class="md-list-item__supporting">online</span></div><span class="material-symbols-outlined" style="color:var(--md-sys-color-on-surface-variant)">chevron_right</span></div>
+          <hr class="md-divider" style="margin-left:56px">
+          <div class="md-list-item md-list-item--two-line md-state"><span class="md-list-item__leading material-symbols-outlined">person</span><div class="md-list-item__text"><span class="md-list-item__headline">Bruno Sá</span><span class="md-list-item__supporting">há 2 min</span></div><label class="md-switch"><input type="checkbox" checked><span class="md-switch__track"></span><span class="md-switch__thumb"></span></label></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Bottom sheet (28dp topo) · Side sheet (16dp) · Toolbars</h3>
+      <div class="panel" style="align-items:flex-start">
+        <div class="md-bottom-sheet" style="width:300px"><div class="md-bottom-sheet__handle"></div>
+          <h4 class="md-title-medium" style="margin:0 0 8px">Compartilhar</h4>
+          <div class="row"><button class="md-button md-button--tonal md-state">Link</button><button class="md-button md-button--tonal md-state">E-mail</button></div>
+        </div>
+        <div class="md-side-sheet" style="width:240px;height:auto"><div class="row" style="justify-content:space-between"><h4 class="md-title-medium" style="margin:0">Filtros</h4><button class="md-icon-button md-state"><span class="material-symbols-outlined">close</span></button></div><p class="md-body-medium" style="color:var(--md-sys-color-on-surface-variant)">Painel lateral de apoio.</p></div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="md-toolbar-floating">
+            <button class="md-icon-button md-state"><span class="material-symbols-outlined">format_bold</span></button>
+            <button class="md-icon-button md-state"><span class="material-symbols-outlined">format_italic</span></button>
+            <button class="md-icon-button md-state"><span class="material-symbols-outlined">link</span></button>
+            <button class="md-fab md-fab--small md-state"><span class="material-symbols-outlined">add</span></button>
+          </div>
+          <div class="md-toolbar-docked" style="border-radius:var(--md-sys-shape-corner-large);width:280px">
+            <button class="md-icon-button md-state"><span class="material-symbols-outlined">grid_view</span></button>
+            <button class="md-icon-button md-state"><span class="material-symbols-outlined">bookmark</span></button>
+            <span style="flex:1"></span>
+            <button class="md-icon-button md-state"><span class="material-symbols-outlined">more_vert</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Dialog · Menu</h3>
+      <div class="panel" style="align-items:flex-start">
+        <div class="md-dialog" style="position:static;width:340px;box-shadow:var(--md-sys-elevation-level2)">
+          <span class="material-symbols-outlined" style="color:var(--md-sys-color-secondary)">restart_alt</span>
+          <h2 class="md-dialog__headline">Restaurar padrões?</h2>
+          <p class="md-dialog__body">Suas preferências voltarão ao estado inicial.</p>
+          <div class="md-dialog__actions"><button class="md-button md-button--text md-state">Cancelar</button><button class="md-button md-button--filled md-state">Restaurar</button></div>
+        </div>
+        <div class="md-menu">
+          <div class="md-menu-item md-state"><span class="material-symbols-outlined">content_cut</span>Recortar</div>
+          <div class="md-menu-item md-state"><span class="material-symbols-outlined">content_copy</span>Copiar</div>
+          <div class="md-menu-item md-state"><span class="material-symbols-outlined">content_paste</span>Colar</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= NAVIGATION ================= -->
+    <h2 class="cat md-headline-small">Navegação</h2>
+
+    <div class="comp"><h3 class="md-title-medium">Top app bar · Tabs</h3>
+      <div style="max-width:520px;border-radius:var(--md-sys-shape-corner-large);overflow:hidden;border:1px solid var(--md-sys-color-outline-variant)">
+        <div class="md-top-app-bar"><button class="md-icon-button md-state"><span class="material-symbols-outlined">menu</span></button><span class="md-top-app-bar__title">Página</span><button class="md-icon-button md-state"><span class="material-symbols-outlined">more_vert</span></button></div>
+        <div class="md-tabs"><button class="md-tab md-state" aria-selected="true">Visão</button><button class="md-tab md-state" aria-selected="false">Tarefas</button><button class="md-tab md-state" aria-selected="false">Notas</button></div>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Navigation bar · rail · drawer</h3>
+      <div class="panel" style="align-items:flex-start">
+        <nav class="md-nav-bar" style="width:360px;border-radius:var(--md-sys-shape-corner-large)">
+          <button class="md-nav-item" aria-selected="true"><span class="md-nav-item__icon material-symbols-outlined" style="font-variation-settings:'FILL' 1">home</span><span class="md-nav-item__label">Início</span></button>
+          <button class="md-nav-item" aria-selected="false"><span class="md-nav-item__icon material-symbols-outlined">search</span><span class="md-nav-item__label">Buscar</span></button>
+          <button class="md-nav-item" aria-selected="false"><span class="md-nav-item__icon material-symbols-outlined">person</span><span class="md-nav-item__label">Perfil</span></button>
+        </nav>
+        <nav class="md-nav-rail" style="background:var(--md-sys-color-surface-container);border-radius:var(--md-sys-shape-corner-large)">
+          <button class="md-nav-item" aria-selected="true"><span class="md-nav-item__icon material-symbols-outlined" style="font-variation-settings:'FILL' 1">dashboard</span><span class="md-nav-item__label">Painel</span></button>
+          <button class="md-nav-item" aria-selected="false"><span class="md-nav-item__icon material-symbols-outlined">folder</span><span class="md-nav-item__label">Arq.</span></button>
+        </nav>
+        <div class="md-drawer" style="height:auto;width:260px">
+          <div class="md-drawer__title">Mail</div>
+          <div class="md-drawer-item md-state" aria-selected="true"><span class="material-symbols-outlined">inbox</span>Entrada<span class="md-badge">24</span></div>
+          <div class="md-drawer-item md-state"><span class="material-symbols-outlined">send</span>Enviados</div>
+          <div class="md-drawer-item md-state"><span class="material-symbols-outlined">delete</span>Lixeira</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Search</h3>
+      <div class="md-search-bar md-state" style="max-width:420px"><span class="material-symbols-outlined">search</span><input placeholder="Buscar em todos os arquivos"><button class="md-icon-button md-state"><span class="material-symbols-outlined">mic</span></button></div>
+    </div>
+
+    <!-- ================= SELECTION ================= -->
+    <h2 class="cat md-headline-small">Seleção</h2>
+
+    <div class="comp"><h3 class="md-title-medium">Checkbox · Radio · Switch · Slider</h3>
+      <div class="row" style="gap:24px">
+        <label class="md-checkbox md-state"><input type="checkbox" checked><span class="md-checkbox__box"><span class="material-symbols-outlined">check</span></span></label>
+        <label class="md-checkbox md-state"><input type="checkbox"><span class="md-checkbox__box"><span class="material-symbols-outlined">check</span></span></label>
+        <label class="md-radio md-state"><input type="radio" name="g" checked><span class="md-radio__circle"></span></label>
+        <label class="md-radio md-state"><input type="radio" name="g"><span class="md-radio__circle"></span></label>
+        <label class="md-switch"><input type="checkbox" checked><span class="md-switch__track"></span><span class="md-switch__thumb"></span></label>
+        <input class="md-slider" type="range" min="0" max="100" value="40" style="max-width:200px">
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Chips · Assist / Filter / Input / Suggestion</h3>
+      <div class="row">
+        <button class="md-chip md-chip--assist md-state md-press"><span class="material-symbols-outlined">event</span>Agendar</button>
+        <button class="md-chip md-state md-press" aria-selected="true"><span class="material-symbols-outlined">check</span>Ativo</button>
+        <button class="md-chip md-state md-press" aria-selected="false">Recentes</button>
+        <button class="md-chip md-state md-press">Tag <span class="material-symbols-outlined">close</span></button>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Date picker <span class="tag md-body-small">modal · surface-container-high · 28dp</span></h3>
+      <div class="md-date-picker">
+        <div class="md-date-picker__header">
+          <p class="md-date-picker__supporting">Selecionar data</p>
+          <div class="md-date-picker__headline">
+            <h2>Qua, 17 jun</h2>
+            <button class="md-icon-button md-state"><span class="material-symbols-outlined">edit</span></button>
+          </div>
+        </div>
+        <hr class="md-divider">
+        <div class="md-date-picker__nav">
+          <button class="md-date-picker__month">junho de 2026 <span class="material-symbols-outlined">arrow_drop_down</span></button>
+          <button class="md-icon-button md-state"><span class="material-symbols-outlined">chevron_left</span></button>
+          <button class="md-icon-button md-state"><span class="material-symbols-outlined">chevron_right</span></button>
+        </div>
+        <div class="md-date-picker__grid">
+          <span class="md-date-picker__weekday">S</span><span class="md-date-picker__weekday">T</span><span class="md-date-picker__weekday">Q</span><span class="md-date-picker__weekday">Q</span><span class="md-date-picker__weekday">S</span><span class="md-date-picker__weekday">S</span><span class="md-date-picker__weekday">D</span>
+          <span></span><span></span>
+          <button class="md-date-picker__day md-state">1</button><button class="md-date-picker__day md-state">2</button><button class="md-date-picker__day md-state">3</button><button class="md-date-picker__day md-state">4</button><button class="md-date-picker__day md-state">5</button>
+          <button class="md-date-picker__day md-state">6</button><button class="md-date-picker__day md-state">7</button><button class="md-date-picker__day md-state">8</button><button class="md-date-picker__day md-state">9</button><button class="md-date-picker__day md-state">10</button><button class="md-date-picker__day md-state md-date-picker__day--today">11</button><button class="md-date-picker__day md-state">12</button>
+          <button class="md-date-picker__day md-state">13</button><button class="md-date-picker__day md-state">14</button><button class="md-date-picker__day md-state">15</button><button class="md-date-picker__day md-state">16</button><button class="md-date-picker__day md-state md-date-picker__day--selected">17</button><button class="md-date-picker__day md-state">18</button><button class="md-date-picker__day md-state">19</button>
+          <button class="md-date-picker__day md-state">20</button><button class="md-date-picker__day md-state">21</button><button class="md-date-picker__day md-state">22</button><button class="md-date-picker__day md-state">23</button><button class="md-date-picker__day md-state">24</button><button class="md-date-picker__day md-state">25</button><button class="md-date-picker__day md-state">26</button>
+          <button class="md-date-picker__day md-state">27</button><button class="md-date-picker__day md-state">28</button><button class="md-date-picker__day md-state">29</button><button class="md-date-picker__day md-state">30</button>
+        </div>
+        <div class="md-date-picker__actions">
+          <button class="md-button md-button--text md-state">Cancelar</button>
+          <button class="md-button md-button--text md-state">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="comp"><h3 class="md-title-medium">Time picker <span class="tag md-body-small">mostrador · campos hora/minuto + AM/PM</span></h3>
+      <div class="md-time-picker">
+        <p class="md-time-picker__supporting">Selecionar hora</p>
+        <div class="md-time-picker__display">
+          <div class="md-time-picker__field md-time-picker__field--active">09</div>
+          <div class="md-time-picker__colon">:</div>
+          <div class="md-time-picker__field">41</div>
+          <div class="md-time-picker__ampm">
+            <button aria-pressed="true">AM</button>
+            <button aria-pressed="false">PM</button>
+          </div>
+        </div>
+        <div class="md-clock">
+          <div class="md-clock__center"></div>
+          <div class="md-clock__hand" style="transform:rotate(90deg)"></div>
+          <span class="md-clock__num" style="left:110px;top:10px">12</span>
+          <span class="md-clock__num" style="left:160px;top:23px">1</span>
+          <span class="md-clock__num" style="left:196px;top:60px">2</span>
+          <span class="md-clock__num" style="left:210px;top:110px">3</span>
+          <span class="md-clock__num" style="left:196px;top:160px">4</span>
+          <span class="md-clock__num" style="left:160px;top:196px">5</span>
+          <span class="md-clock__num" style="left:110px;top:210px">6</span>
+          <span class="md-clock__num" style="left:60px;top:196px">7</span>
+          <span class="md-clock__num" style="left:23px;top:160px">8</span>
+          <span class="md-clock__num md-clock__num--selected" style="left:10px;top:110px">9</span>
+          <span class="md-clock__num" style="left:23px;top:60px">10</span>
+          <span class="md-clock__num" style="left:60px;top:23px">11</span>
+        </div>
+        <div class="md-date-picker__actions" style="padding:0">
+          <button class="md-button md-button--text md-state">Cancelar</button>
+          <button class="md-button md-button--text md-state">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= TEXT INPUT ================= -->
+    <h2 class="cat md-headline-small">Entrada de texto</h2>
+    <div class="comp"><h3 class="md-title-medium">Text fields · Filled & Outlined</h3>
+      <div class="row" style="gap:24px;align-items:flex-start">
+        <div class="md-field md-field--filled"><div class="md-field__box"><div style="display:flex;flex-direction:column;width:100%"><span class="md-field__label">Usuário</span><input value="daniel"></div></div><span class="md-field__supporting">Filled</span></div>
+        <div class="md-field md-field--outlined"><div class="md-field__box"><span class="md-field__label">Senha</span><input type="password" value="••••••"></div><span class="md-field__supporting">Outlined</span></div>
+      </div>
+    </div>
+
+  </div>
+
+<script>
+  const root = document.documentElement;
+  const t = document.getElementById('themeToggle');
+  t.onclick = () => { const d = root.getAttribute('data-theme')==='dark'; root.setAttribute('data-theme', d?'light':'dark'); t.querySelector('span').textContent = d?'dark_mode':'light_mode'; };
+  const split = document.getElementById('splitBtn');
+  document.getElementById('splitTrail').onclick = () => split.setAttribute('aria-expanded', split.getAttribute('aria-expanded')==='true'?'false':'true');
+</script>
+</body>
+</html>
